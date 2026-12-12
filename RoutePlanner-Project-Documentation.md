@@ -122,3 +122,48 @@ Run `npm test` to check all **462 ordered station pairs** with each of the five 
 ### Updating the mock data
 
 Edit `src/data/network.ts`. Assign each station a name and map position. Reuse its name on connecting lines. Enter one positive travel time per adjacent pair of stations, then rerun the tests and check the map labels.
+
+## Prompts used to create RoutePlanner
+
+### Original app request
+
+```text
+Build a simple, responsive Route Planner web application
+using React, TypeScript and Tailwind CSS.
+
+The application should have exactly two tabs:
+1. Route Planner
+2. Network Map
+
+Use a clean, modern design inspired by public transit
+applications, with a white background, rounded cards,
+subtle shadows and color-coded transit lines.
+
+The Route Planner tab should contain:
+- Searchable From and To station dropdowns
+- A swap stations button
+- Maximum transfers dropdown (Any, 0, 1, 2, 3)
+- Find Route button
+- A results section showing total travel time,
+  number of stops and transfers
+- A vertical timeline showing the journey with
+  color-coded lines and transfer details
+
+Keep the application simple. No authentication,
+database or backend is required.
+
+Use mock data initially.
+```
+
+### Follow-up prompts
+
+These prompts appear in the order they were sent, with the original wording preserved.
+
+| Stage | Prompt |
+| --- | --- |
+| Architecture review | Dont start coding yet, show me the high larchitecture first |
+| Implementation | Go ahead and code it up |
+| Local preview | Tell me the details to run the project to view the UI |
+| Project naming | Rename project from JavaProject to RoutePlanner |
+
+The implementation prompt approved the [architecture](#high-level-architecture) proposed during review. That proposal introduced Vite, an interactive SVG map, and Dijkstra’s algorithm for finding the fastest route within the transfer limit.
