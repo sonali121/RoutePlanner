@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: Inter;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: Inter, system-ui, sans-serif;
+  --color-brand: #2563eb;
+  --color-ink: #101c35;
+  --color-muted: #56667e;
+  --color-edge: #e2e8f1;
+}
+
+@layer base {
+  body { @apply bg-[#f8fafd] text-ink antialiased; }
+  button, select { cursor: pointer; }
+  button:disabled { cursor: default; }
+  svg { flex-shrink: 0; }
+  button:focus-visible {
+    outline: 3px solid #85afff;
+    outline-offset: 3px;
+  }
+  h1 { @apply text-[clamp(32px,3.3vw,42px)] leading-[1.15] font-[750] tracking-[-0.045em]; }
+  h2 { @apply text-[22px] leading-7 font-bold tracking-[-0.035em]; }
+}
+
+@layer components {
+  .page-width { width: min(1120px, 92%); margin-inline: auto; }
+  .top-bar {
+    display: grid;
+    height: 76px;
+    align-items: center;
+    grid-template-columns: 1fr auto 1fr;
+  }
+  .top-bar > button { justify-self: end; }
+  .tabs { @apply flex h-full gap-7; }
+  .tabs button {
+    @apply relative flex items-center justify-center gap-2.5 px-3 text-[15px] font-semibold text-muted transition-colors hover:text-brand;
+  }
+  .tabs [aria-selected="true"] { color: var(--color-brand); }
+  .tabs [aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 3px;
+    background: var(--color-brand);
+    border-radius: 4px 4px 0 0;
+  }
+  .journey-banner {
+    @apply relative isolate mt-8 mb-6 flex items-center overflow-hidden rounded-[20px];
+    height: clamp(150px, 14.5vw, 176px);
+    padding-inline: 3.6%;
+    background: linear-gradient(110deg,#ebf4ff 24%,#e4f1ff 55%, #cae5ff);
+  }
+  .journey-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 64%;
+    background: url('/skyline.svg') no-repeat right bottom / 100% 100%;
+  }
+  .journey-banner p { @apply mt-2.5 text-base tracking-[-0.01em] text-[#485e7c]; }
+  .planner-grid {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 2fr 3fr;
+    align-items: start;
+  }
+  .card {
+    @apply rounded-[18px] border border-edge bg-white p-7;
+    box-shadow: 0 4px 12px #20385606, 0 1px 3px #20385605;
+  }
+  .field-label { @apply mb-2 block text-sm leading-5 font-semibold text-[#324059]; }
+  .field {
+    @apply flex h-[52px] items-center gap-3 rounded-xl border border-[#d6deea] bg-white px-3.5 font-medium shadow-xs transition hover:border-slate-400 focus-within:border-brand focus-within:ring-3 focus-within:ring-blue-100;
+    font-size: 15px;
+  }
+  .swap-button {
+    @apply absolute right-4 z-10 flex size-[38px] items-center justify-center rounded-full border border-blue-100 bg-white text-brand shadow-sm transition-colors hover:bg-blue-50;
+    top: 87px;
+  }
+  .results { @apply scroll-mt-4 outline-none; min-height: 482px; }
+  .summary {
+    @apply mt-6 grid grid-cols-3 divide-x divide-[#d9e4f5] rounded-[14px] bg-[#f1f6ff] py-[18px];
+  }
+  .timeline { @apply relative mt-7 text-sm; --indent: 34px; }
+  .station {
+    @apply relative flex items-center text-[17px] leading-6 font-bold tracking-[-0.025em];
+    padding-left: var(--indent);
+  }
+  .station-dot {
+    @apply absolute left-0 z-1 size-[18px] rounded-full border-[4px] bg-white;
+  }
+  .ride, .transfer {
+    margin-left: 7px;
+    padding-left: calc(var(--indent) - 11px);
+    border-left: 4px solid;
+  }
+  .ride { padding-block: 20px; margin-block: -5px; }
+  .minor-stop {
+    position: absolute;
+    left: calc(9px - var(--indent));
+    transform: translateX(-50%);
+    top: 5px;
+    width: 10px;
+    height: 10px;
+    background: white;
+    border-radius: 100%;
+    border: 2px solid;
+  }
+  .line-badge {
+    @apply inline-flex h-7 items-center gap-1.5 rounded-[7px] px-2.5 text-[13px] font-semibold text-white;
+  }
+  .transfer {
+    @apply flex items-center gap-2 text-muted;
+    margin-top: -5px;
+    padding-block: 15px 10px;
+    border-color: #bdc9d9;
+    border-left-style: dotted;
+  }
+  .transfer + .ride { margin-top: 0; padding-top: 10px; }
+}
+
+@media (max-width: 960px) {
+  .card { padding: 22px; }
+  .planner-grid { grid-template-columns: 40% 1fr; gap: 18px; }
+  .results { min-height: 470px; }
+  .journey-banner p { max-width: 300px; }
+  .journey-banner::after { width: 61%; }
+}
+@media (max-width: 760px) {
+  .page-width { max-width: 600px; }
+  .planner-grid { grid-template-columns: 100%; }
+  .top-bar { grid-template-columns: 1fr auto; grid-template-rows: 61px 49px; height: auto; }
+  .top-bar img { width: 34px; }
+  .top-bar > div { font-size: 23px; }
+  .tabs { grid-area: 2 / 1 / 3 / -1; gap: 0; }
+  .tabs button { padding: 0; gap: 7px; flex: 1; font-size: 14px; }
+  .journey-banner { margin-block: 20px 18px; height: 125px; padding-inline: 5%; }
+  .journey-banner p { font-size: 14px; max-width: 245px; margin-top: 7px; }
+  .journey-banner::after { width: 59%; height: 88%; top: auto; right: -8%; }
+  .journey-banner h1 { font-size: 28px; }
+  .results { min-height: auto; }
+  .field { font-size: 16px; }
+}
+@media (max-width: 550px) {
+  .journey-banner { height: 148px; align-items: start; padding-top: 19px; border-radius: 16px; }
+  .journey-banner::after { width: 100%; height: 68%; right: -2%; }
+  .journey-banner h1 { font-size: 26px; }
+  .journey-banner p { display: none; }
+  .card { padding: 19px; }
+  h2 { font-size: 20px; }
+  .summary { margin-top: 18px; padding-block: 14px; }
+  .summary dd { font-size: 18px; gap: 5px; }
+  .summary dt { font-size: 12px; }
+  .summary svg { width: 17px; }
+  .timeline { --indent: 28px; font-size: 13px; }
+  .station { font-size: 16px; }
+  .line-badge { font-size: 12px; padding-inline: 8px; }
+}
+@media (max-width: 380px) {
+  .summary svg, .line-badge svg { display: none; }
+  .card { padding: 16px; }
+  .results button { font-size: 12px; }
+}
+
+.map-tool {
+  @apply flex size-9 items-center justify-center rounded-lg border border-edge hover:bg-slate-50 disabled:opacity-40;
+}
+.map-viewport {
+  @apply cursor-grab overflow-auto rounded-xl border border-edge bg-[#f8faff] select-none active:cursor-grabbing;
+  height: max(368px, min(43vw, 514px));
+  background-image: radial-gradient(#e0e8f4 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .results:focus { animation: reveal-route 300ms ease-out; }
+  @keyframes reveal-route {
+    from { opacity: .6; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
